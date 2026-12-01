@@ -1,0 +1,19 @@
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #666;
+  font-size: 12px;
+}
+
+.course-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.course-meta__icon {
+  flex-shrink: 0;
+  color: #ff782d;
+  font-size: 17px;
+}

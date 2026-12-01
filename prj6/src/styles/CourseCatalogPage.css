@@ -1,0 +1,136 @@
+.catalog-page {
+  color: #000;
+}
+
+.catalog-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+  color: #777;
+  font-size: 14px;
+}
+
+.catalog-breadcrumb a {
+  color: #555;
+  text-decoration: none;
+}
+
+.catalog-breadcrumb a:hover {
+  color: #ff782d;
+}
+
+.catalog-breadcrumb [aria-current="page"] {
+  color: #000;
+}
+
+.catalog-section {
+  padding-bottom: 32px;
+}
+
+.catalog-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.catalog-heading p {
+  margin: 10px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.catalog-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalog-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #666;
+  font-size: 12px;
+}
+
+.catalog-search__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  border-bottom: 1px solid #000;
+}
+
+.catalog-search input {
+  width: 190px;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  color: #000;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+}
+
+.catalog-search__field svg {
+  flex-shrink: 0;
+}
+
+.catalog-sort select {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #555;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.catalog-search input:focus-visible,
+.catalog-sort select:focus-visible {
+  outline: 2px solid #ff782d;
+  outline-offset: 3px;
+}
+
+.catalog-result-count {
+  margin: 0 0 24px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+  .catalog-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-filters {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .catalog-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .catalog-search input {
+    flex: 1;
+    width: 100%;
+  }
+
+  .catalog-sort select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,15 @@
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.rating-summary__score {
+  color: #222;
+  font-weight: 600;
+}
+
+.rating-summary__count {
+  color: #777;
+}

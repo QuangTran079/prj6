@@ -1,50 +1,48 @@
 const API_BASE_URL = "https://course365-api.onschoolbootcamp.edu.vn";
 
+const faqsMock = [
+  {
+    id: 1,
+    question: "Tôi có cần kiến thức trước khi tham gia khóa học không?",
+    answer:
+      "Các khóa học trình độ Beginner phù hợp với người mới bắt đầu. Với khóa học Intermediate hoặc Advanced, bạn nên đọc phần mô tả để biết kiến thức cần chuẩn bị.",
+  },
+  {
+    id: 2,
+    question: "Tôi có thể học trên điện thoại không?",
+    answer:
+      "Có. Bạn có thể truy cập nền tảng bằng trình duyệt trên điện thoại, máy tính bảng hoặc máy tính có kết nối Internet.",
+  },
+  {
+    id: 3,
+    question: "Làm thế nào để bắt đầu một bài học?",
+    answer:
+      "Đăng nhập vào tài khoản, mở trang chi tiết khóa học, chọn tab Curriculum và bấm vào bài học bạn muốn xem.",
+  },
+  {
+    id: 4,
+    question: "Tôi có thể xem lại các bài học không?",
+    answer:
+      "Có. Bạn có thể quay lại danh sách bài học và chọn nội dung muốn ôn tập bất cứ lúc nào trong quá trình học.",
+  },
+  {
+    id: 5,
+    question: "Tôi nên làm gì khi không hiểu nội dung bài học?",
+    answer:
+      "Bạn có thể xem lại bài học, ghi chú phần chưa hiểu và gửi câu hỏi qua form bình luận bên dưới khóa học để trao đổi.",
+  },
+];
+
+// Giữ nguyên cách gọi getFAQs(signal) trong CourseFAQs.
 export async function getFAQs(signal) {
-  const response = await fetch(`${API_BASE_URL}/faqs`, { signal });
-
-  if (!response.ok) {
-    throw new Error(`Không thể tải FAQs. Mã lỗi: ${response.status}`);
+  if (signal?.aborted) {
+    throw new DOMException("Đã hủy tải FAQs.", "AbortError");
   }
 
-  const result = await response.json();
-
-  const faqs = [
-    result,
-    result?.data,
-    result?.faqs,
-    result?.data?.faqs,
-    result?.content,
-  ].find(Array.isArray);
-
-  if (!faqs) {
-    throw new Error("API không trả về danh sách FAQ hợp lệ.");
-  }
-
-  const ids = new Set();
-
-  for (const faq of faqs) {
-    if (
-      !faq ||
-      faq.id == null ||
-      typeof faq.question !== "string" ||
-      typeof faq.answer !== "string"
-    ) {
-      throw new Error("FAQ cần có các trường id, question và answer.");
-    }
-
-    const id = String(faq.id);
-
-    if (ids.has(id)) {
-      throw new Error("Danh sách FAQ có ID bị trùng.");
-    }
-
-    ids.add(id);
-  }
-
-  return faqs;
+  return faqsMock.map((faq) => ({ ...faq }));
 }
 
+// Giữ API gửi bình luận như bài trước.
 export async function postComment(payload) {
   const response = await fetch(`${API_BASE_URL}/comment`, {
     method: "POST",
@@ -55,7 +53,8 @@ export async function postComment(payload) {
   });
 
   if (!response.ok) {
-    throw new Error(`Không thể gửi bình luận. Mã lỗi: ${response.status}`);
+    throw new Error(
+      `Không thể gửi bình luận. Mã lỗi: ${response.status}`
+    );
   }
-
 }

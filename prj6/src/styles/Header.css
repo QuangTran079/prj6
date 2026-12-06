@@ -1,0 +1,117 @@
+.edupress-header {
+  border-bottom: 1px solid #eaeaea;
+  background: #fff;
+}
+
+.edupress-header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 80px;
+  padding-block: 16px;
+}
+
+.edupress-header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  color: #000;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.edupress-header__brand svg {
+  color: #ff782d;
+}
+
+.edupress-header__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.edupress-header__nav a {
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edupress-header__nav a:hover,
+.edupress-header__nav a.active {
+  color: #ff782d;
+}
+
+.edupress-header__account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.edupress-header__user {
+  max-width: 180px;
+  overflow: hidden;
+  color: #555;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edupress-header__login,
+.edupress-header__logout {
+  padding: 8px 18px;
+  border: 1px solid #ff782d;
+  border-radius: 24px;
+  color: #ff782d;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.edupress-header__login:hover,
+.edupress-header__logout:hover {
+  color: #fff;
+  background: #ff782d;
+}
+
+.edupress-header a:focus-visible,
+.edupress-header button:focus-visible {
+  outline: 2px solid #ff782d;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .edupress-header__content {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .edupress-header__nav {
+    order: 3;
+    width: 100%;
+    gap: 14px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edupress-header__brand {
+    font-size: 21px;
+  }
+
+  .edupress-header__user {
+    max-width: 100px;
+  }
+
+  .edupress-header__nav a {
+    font-size: 13px;
+  }
+}

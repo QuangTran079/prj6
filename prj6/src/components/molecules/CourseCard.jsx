@@ -6,6 +6,10 @@ import LevelBadge from "../atoms/LevelBadge";
 import TextHeading from "../atoms/TextHeading";
 import CourseMeta from "./CourseMeta";
 import RatingSummary from "./RatingSummary";
+import {
+  getCourseImage,
+  handleCourseImageError,
+} from "../../utils/courseImage";
 
 import "../../styles/CourseCard.css";
 
@@ -31,8 +35,7 @@ function CourseCard({ course }) {
   const rating = toNumber(course.rating);
   const reviewCount = toNumber(course.reviewCount) ?? 0;
 
-  const level =
-    typeof course.level === "string" ? course.level.trim() : "";
+  const level = typeof course.level === "string" ? course.level.trim() : "";
 
   return (
     <article className="course-card">
@@ -43,10 +46,12 @@ function CourseCard({ course }) {
           aria-label={`View course: ${course.title}`}
         >
           <img
+            key={course.id}
             className="course-card__image"
-            src={course.thumbnail}
+            src={getCourseImage(course)}
             alt={course.title}
             loading="lazy"
+            onError={(event) => handleCourseImageError(event, course.id)}
           />
         </Link>
 
@@ -74,10 +79,7 @@ function CourseCard({ course }) {
         {(rating !== null || level) && (
           <div className="course-card__details">
             {rating !== null && (
-              <RatingSummary
-                rating={rating}
-                reviewCount={reviewCount}
-              />
+              <RatingSummary rating={rating} reviewCount={reviewCount} />
             )}
 
             {level && <LevelBadge level={level} />}

@@ -1,0 +1,194 @@
+.course-detail-page {
+  padding-bottom: 40px;
+  color: #222;
+}
+
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+  color: #777;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.detail-breadcrumb a {
+  color: #555;
+  text-decoration: none;
+}
+
+.detail-breadcrumb a:hover {
+  color: #ff782d;
+}
+
+.detail-breadcrumb [aria-current="page"] {
+  color: #222;
+}
+
+.detail-overview {
+  margin-bottom: 36px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  border-radius: 20px;
+  background: #fff7f0;
+}
+
+.detail-hero__content {
+  min-width: 0;
+}
+
+.detail-hero__content .text-heading {
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.detail-instructor {
+  margin: 20px 0 12px;
+  color: #777;
+  font-size: 14px;
+}
+
+.detail-instructor strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.detail-intro {
+  margin: 0 0 24px;
+  color: #666;
+  font-size: 15px;
+}
+
+.detail-curriculum-link {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 24px;
+  color: #fff;
+  background: #ff782d;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-curriculum-link:hover {
+  background: #e9651d;
+}
+
+.detail-curriculum-link:focus-visible {
+  outline: 3px solid #ff782d;
+  outline-offset: 4px;
+}
+
+.detail-hero__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.detail-columns {
+  display: grid;
+  gap: 28px;
+}
+
+.detail-panel {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+
+.detail-panel > .text-heading {
+  margin-bottom: 20px;
+}
+
+.detail-panel__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.detail-panel .text-heading {
+  font-size: 24px;
+}
+
+.detail-description {
+  margin: 0;
+  color: #555;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail-lesson-count {
+  color: #777;
+  font-size: 14px;
+}
+
+.detail-muted {
+  margin: 0;
+  color: #777;
+}
+
+.detail-state {
+  margin: 0;
+  padding: 32px 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  color: #666;
+  background: #fafafa;
+  text-align: center;
+}
+
+.detail-state--error {
+  border-color: #ffd5bd;
+  color: #a54316;
+  background: #fff7f0;
+}
+
+.detail-state--error p {
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-breadcrumb {
+    margin-bottom: 24px;
+    font-size: 12px;
+  }
+
+  .detail-hero {
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .detail-panel {
+    padding: 20px;
+  }
+
+  .detail-panel .text-heading {
+    font-size: 21px;
+  }
+}

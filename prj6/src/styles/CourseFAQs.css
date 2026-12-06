@@ -1,0 +1,25 @@
+.course-faqs {
+  display: grid;
+  gap: 16px;
+}
+
+.course-faqs__message,
+.course-faqs__error {
+  margin: 0;
+  padding: 28px;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  color: #666;
+  background: #fafafa;
+  text-align: center;
+}
+
+.course-faqs__error {
+  border-color: #ffd5bd;
+  background: #fff7f0;
+}
+
+.course-faqs__error p {
+  margin: 0 0 16px;
+  color: #a54316;
+}

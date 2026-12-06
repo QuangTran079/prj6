@@ -1,0 +1,140 @@
+.comment-form {
+  margin-top: 36px;
+  padding: 28px;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.comment-form__title {
+  margin: 0 0 12px;
+  color: #000;
+  font-size: 24px;
+}
+
+.comment-form__intro {
+  margin: 0 0 24px;
+  color: #777;
+  font-size: 14px;
+}
+
+.comment-form__fieldset {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.comment-form__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.comment-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.comment-form__field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.comment-form__field label {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.comment-form__field input,
+.comment-form__field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #222;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.comment-form__field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.comment-form__field input:focus,
+.comment-form__field textarea:focus {
+  border-color: #ff782d;
+  outline: 2px solid #ffe5d6;
+}
+
+.comment-form__field [aria-invalid="true"] {
+  border-color: #c53b28;
+}
+
+.comment-form__field-error {
+  margin: 0;
+  color: #c53b28;
+  font-size: 12px;
+}
+
+.comment-form__remember {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.comment-form__remember input {
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: #ff782d;
+}
+
+.comment-form .primary-button {
+  justify-self: start;
+}
+
+.comment-form .primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.comment-form__submit-error,
+.comment-form__success {
+  margin: 20px 0 0;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.comment-form__submit-error {
+  color: #a54316;
+  background: #fff0e7;
+}
+
+.comment-form__success {
+  color: #267238;
+  background: #edf8ef;
+}
+
+@media (max-width: 600px) {
+  .comment-form {
+    padding: 20px;
+  }
+
+  .comment-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
+import RequireAuth from "./components/auth/RequireAuth";
 
 import HomePage from "./pages/HomePage";
 import CourseCatalogPage from "./pages/CourseCatalogPage";
@@ -21,22 +22,26 @@ function App() {
 
         <Route path="courses/:courseId" element={<CourseDetailPage />} />
 
-        <Route path="learning" element={<MyLearningPage />} />
+        <Route
+          path="learning"
+          element={
+            <RequireAuth>
+              <MyLearningPage />
+            </RequireAuth>
+          }
+        />
 
         <Route
           path="learning/:courseId/lessons/:lessonId"
-          element={<LessonPlayerPage />}
+          element={
+            <RequireAuth>
+              <LessonPlayerPage />
+            </RequireAuth>
+          }
         />
 
         <Route path="login" element={<LoginPage />} />
-
         <Route path="about" element={<AboutPage />} />
-
-        <Route
-          path="learning/:courseId/lessons/:lessonId"
-          element={<LessonPlayerPage />}
-        />
-
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

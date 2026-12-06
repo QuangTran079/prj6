@@ -8,6 +8,7 @@ import TextHeading from "../components/atoms/TextHeading";
 import LessonList from "../components/organisms/LessonList";
 import CourseFAQs from "../components/organisms/CourseFAQs";
 import CommentForm from "../components/organisms/CommentForm";
+import { getCourseImage, handleCourseImageError } from "../utils/courseImage";
 
 import {
   fetchCourseById,
@@ -123,13 +124,13 @@ function CourseDetailPage() {
               </a>
             </div>
 
-            {course.thumbnail && (
-              <img
-                className="detail-hero__image"
-                src={course.thumbnail}
-                alt={course.title}
-              />
-            )}
+            <img
+              key={course.id}
+              className="detail-hero__image"
+              src={getCourseImage(course)}
+              alt={course.title}
+              onError={(event) => handleCourseImageError(event, course.id)}
+            />
           </div>
         )}
       </section>

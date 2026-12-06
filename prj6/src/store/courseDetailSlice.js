@@ -76,43 +76,29 @@ export const fetchCourseById = createAsyncThunk(
 
 export const fetchLessonsByCourseId = createAsyncThunk(
   "courseDetail/fetchLessonsByCourseId",
-  async (courseId, { signal }) => {
-    const result = await getJson(
-      `/courses/${encodeURIComponent(courseId)}/lessons`,
-      signal
-    );
+  async (courseId) => {
+    const lessonTitles = [
+      "Giới thiệu khóa học và lộ trình học tập",
+      "Chuẩn bị công cụ và môi trường",
+      "Các kiến thức nền tảng",
+      "Thực hành qua ví dụ",
+      "Xây dựng bài tập tổng hợp",
+      "Ôn tập và tổng kết khóa học",
+    ];
 
-    const lessons = [
-      result,
-      result?.data,
-      result?.lessons,
-      result?.data?.lessons,
-      result?.content,
-    ].find(Array.isArray);
-
-    if (!lessons) {
-      throw new Error("API không trả về danh sách bài học hợp lệ.");
-    }
-
-    const ids = lessons.map((lesson) => {
-      if (!lesson || typeof lesson !== "object") {
-        return null;
-      }
-
-      return lesson.id == null ? null : String(lesson.id);
-    });
-
-    if (ids.includes(null) || new Set(ids).size !== ids.length) {
-      throw new Error("Danh sách bài học thiếu ID hoặc có ID bị trùng.");
-    }
-
-    return lessons;
+    return lessonTitles.map((title, index) => ({
+      id: `${courseId}-${index + 1}`,
+      courseId: String(courseId),
+      title,
+    }));
   },
   {
     condition: (courseId, { getState }) => {
       const state = getState().courseDetail;
 
-      const sameCourse = state.courseIdLessons === String(courseId);
+      const sameCourse =
+        state.courseIdLessons === String(courseId);
+
       const alreadyLoaded =
         state.statusLessons === "loading" ||
         state.statusLessons === "succeeded";

@@ -126,3 +126,29 @@
     gap: 14px 24px;
   }
 }
+.edupress-header__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid var(--ui-border, #ddd);
+  border-radius: 24px;
+  color: var(--ui-text, #222);
+  background: var(--ui-surface, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edupress-header__theme:hover {
+  border-color: #ff782d;
+  color: #ff782d;
+}
+
+.edupress-header__theme span {
+  font-size: 17px;
+  line-height: 1;
+}

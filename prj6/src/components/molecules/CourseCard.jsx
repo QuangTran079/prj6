@@ -9,8 +9,30 @@ import RatingSummary from "./RatingSummary";
 
 import "../../styles/CourseCard.css";
 
+function toNumber(value) {
+  if (typeof value !== "number" && typeof value !== "string") {
+    return null;
+  }
+
+  if (typeof value === "string" && value.trim() === "") {
+    return null;
+  }
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number : null;
+}
+
 function CourseCard({ course }) {
   const coursePath = `/courses/${course.id}`;
+
+  const price = toNumber(course.price);
+  const originalPrice = toNumber(course.originalPrice);
+  const rating = toNumber(course.rating);
+  const reviewCount = toNumber(course.reviewCount) ?? 0;
+
+  const level =
+    typeof course.level === "string" ? course.level.trim() : "";
 
   return (
     <article className="course-card">
@@ -28,14 +50,16 @@ function CourseCard({ course }) {
           />
         </Link>
 
-        <div className="course-card__tag">
-          <Tag>{course.category}</Tag>
-        </div>
+        {course.category && (
+          <div className="course-card__tag">
+            <Tag>{course.category}</Tag>
+          </div>
+        )}
       </div>
 
       <div className="course-card__body">
         <p className="course-card__instructor">
-          by <span>{course.instructor}</span>
+          by <span>{course.instructor || "Chưa cập nhật"}</span>
         </p>
 
         <TextHeading as="h2" className="course-card__title">
@@ -47,31 +71,41 @@ function CourseCard({ course }) {
           students={course.students}
         />
 
-        <div className="course-card__details">
-          <RatingSummary
-            rating={course.rating}
-            reviewCount={course.reviewCount}
-          />
+        {(rating !== null || level) && (
+          <div className="course-card__details">
+            {rating !== null && (
+              <RatingSummary
+                rating={rating}
+                reviewCount={reviewCount}
+              />
+            )}
 
-          <LevelBadge level={course.level} />
-        </div>
+            {level && <LevelBadge level={level} />}
+          </div>
+        )}
 
         <div className="course-card__footer">
           <div className="course-card__price">
-            {course.originalPrice > course.price && (
-              <del className="course-card__original-price">
-                ${course.originalPrice.toFixed(2)}
-              </del>
-            )}
+            {originalPrice !== null &&
+              price !== null &&
+              originalPrice > price && (
+                <del className="course-card__original-price">
+                  ${originalPrice.toFixed(2)}
+                </del>
+              )}
 
             <span
               className={
-                course.price === 0
+                price === 0
                   ? "course-card__current-price course-card__current-price--free"
                   : "course-card__current-price"
               }
             >
-              {course.price === 0 ? "Free" : `$${course.price.toFixed(2)}`}
+              {price === null
+                ? "Chưa có giá"
+                : price === 0
+                  ? "Free"
+                  : `$${price.toFixed(2)}`}
             </span>
           </div>
 

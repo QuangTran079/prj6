@@ -1,12 +1,31 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
+import PrimaryButton from "../components/atoms/PrimaryButton";
 import TextHeading from "../components/atoms/TextHeading";
 import CourseGrid from "../components/organisms/CourseGrid";
-import { coursesMock } from "../data/coursesMock";
+import { fetchCourses } from "../store/coursesSlice";
 
 import "../styles/CourseCatalogPage.css";
 
 function CourseCatalogPage() {
+  const dispatch = useDispatch();
+
+  const { items, status, error } = useSelector(
+    (state) => state.courses
+  );
+
+  useEffect(() => {
+    if (status === "idle") {
+      dispatch(fetchCourses());
+    }
+  }, [status, dispatch]);
+
+  function handleRetry() {
+    dispatch(fetchCourses());
+  }
+
   return (
     <div className="catalog-page">
       <nav className="catalog-breadcrumb" aria-label="Breadcrumb">
@@ -18,6 +37,7 @@ function CourseCatalogPage() {
       <section
         className="catalog-section"
         aria-labelledby="catalog-title"
+        aria-busy={status === "loading"}
       >
         <div className="catalog-toolbar">
           <div className="catalog-heading">
@@ -71,11 +91,35 @@ function CourseCatalogPage() {
           </div>
         </div>
 
-        <p className="catalog-result-count">
-          Showing all {coursesMock.length} courses
-        </p>
+        {(status === "idle" || status === "loading") && (
+          <div className="catalog-state" role="status">
+            <span className="catalog-spinner" aria-hidden="true" />
+            <p>Đang tải danh sách khóa học...</p>
+          </div>
+        )}
 
-        <CourseGrid courses={coursesMock} />
+        {status === "failed" && (
+          <div className="catalog-state catalog-state--error">
+            <div role="alert">
+              <h2>Không thể tải khóa học</h2>
+              <p>{error}</p>
+            </div>
+
+            <PrimaryButton onClick={handleRetry}>
+              Thử lại
+            </PrimaryButton>
+          </div>
+        )}
+
+        {status === "succeeded" && (
+          <>
+            <p className="catalog-result-count">
+              Showing all {items.length} courses
+            </p>
+
+            <CourseGrid courses={items} />
+          </>
+        )}
       </section>
     </div>
   );

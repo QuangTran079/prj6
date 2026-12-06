@@ -32,6 +32,11 @@ function App() {
 
         <Route path="about" element={<AboutPage />} />
 
+        <Route
+          path="learning/:courseId/lessons/:lessonId"
+          element={<LessonPlayerPage />}
+        />
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

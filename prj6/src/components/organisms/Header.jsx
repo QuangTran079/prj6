@@ -13,7 +13,7 @@ function Header() {
 
   const displayName =
     [user?.name, user?.fullName, user?.email].find(
-      (value) => typeof value === "string" && value.trim()
+      (value) => typeof value === "string" && value.trim(),
     ) || "Học viên";
 
   function handleLogout() {
@@ -41,25 +41,26 @@ function Header() {
           <span>EduPress</span>
         </Link>
 
-        <nav
-          className="edupress-header__nav"
-          aria-label="Điều hướng chính"
-        >
+        <nav className="edupress-header__nav" aria-label="Điều hướng chính">
           <NavLink to="/" end>
             Home
           </NavLink>
 
           <NavLink to="/courses">Courses</NavLink>
+
+          <NavLink to="/blog">Blog</NavLink>
+
+          <NavLink to="/faqs">FAQs</NavLink>
+
+          <NavLink to="/contact">Contact</NavLink>
+
           <NavLink to="/learning">My Learning</NavLink>
-          <NavLink to="/about">About</NavLink>
         </nav>
 
         <div className="edupress-header__account">
           {token ? (
             <>
-              <span className="edupress-header__user">
-                {displayName}
-              </span>
+              <span className="edupress-header__user">{displayName}</span>
 
               <button
                 type="button"
@@ -70,10 +71,7 @@ function Header() {
               </button>
             </>
           ) : (
-            <Link
-              to="/login"
-              className="edupress-header__login"
-            >
+            <Link to="/login" className="edupress-header__login">
               Login
             </Link>
           )}

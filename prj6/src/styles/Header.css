@@ -115,3 +115,14 @@
     font-size: 13px;
   }
 }
+@media (max-width: 1200px) {
+  .edupress-header__content {
+    flex-wrap: wrap;
+  }
+
+  .edupress-header__nav {
+    order: 3;
+    width: 100%;
+    gap: 14px 24px;
+  }
+}

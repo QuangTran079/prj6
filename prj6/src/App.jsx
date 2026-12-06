@@ -11,6 +11,10 @@ import LessonPlayerPage from "./pages/LessonPlayerPage";
 import LoginPage from "./pages/LoginPage";
 import AboutPage from "./pages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import BlogPage from "./pages/BlogPage";
+import BlogDetailPage from "./pages/BlogDetailPage";
+import ContactPage from "./pages/ContactPage";
+import FAQPage from "./pages/FAQPage";
 
 function App() {
   return (
@@ -42,6 +46,15 @@ function App() {
 
         <Route path="login" element={<LoginPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="blog" element={<BlogPage />} />
+
+        <Route path="blog/:blogId" element={<BlogDetailPage />} />
+
+        <Route path="contact" element={<ContactPage />} />
+
+        <Route path="faqs" element={<FAQPage />} />
+
+        <Route path="error" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

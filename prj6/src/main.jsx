@@ -5,14 +5,19 @@ import { Provider } from "react-redux";
 
 import App from "./App";
 import { store } from "./store";
+import { UIProvider } from "./context/UIContext";
+
 import "./styles/index.css";
+import "./styles/UITheme.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <UIProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </UIProvider>
     </Provider>
   </StrictMode>
 );

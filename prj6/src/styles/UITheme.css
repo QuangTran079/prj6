@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light;
+
+  --ui-background: #fff;
+  --ui-surface: #fff;
+  --ui-surface-soft: #f5f5f5;
+  --ui-text: #222;
+  --ui-muted: #666;
+  --ui-border: #eaeaea;
+  --ui-accent-soft: #fff0e7;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ui-background: #121212;
+  --ui-surface: #1e1e1e;
+  --ui-surface-soft: #282828;
+  --ui-text: #f1f1f1;
+  --ui-muted: #b7b7b7;
+  --ui-border: #3a3a3a;
+  --ui-accent-soft: #38271f;
+}
+
+/* Nền ứng dụng */
+:root body {
+  color: var(--ui-text);
+  background: var(--ui-background);
+}
+
+/* Header, Footer và các khối nội dung */
+:root[data-theme="dark"] :is(
+  .edupress-header,
+  .site-footer,
+  .page-card,
+  .course-card,
+  .blog-card,
+  .detail-panel,
+  .login-card,
+  .comment-form,
+  .contact-page__form-panel,
+  .blog-detail__sidebar,
+  .faq-item
+) {
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+
+/* Các khu vực có nền nhẹ */
+:root[data-theme="dark"] :is(
+  .detail-hero,
+  .faq-page__contact,
+  .faq-item__button,
+  .faq-item__answer,
+  .detail-state,
+  .catalog-state,
+  .course-faqs__message
+) {
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  background: var(--ui-surface-soft);
+}
+
+/* Tiêu đề */
+:root[data-theme="dark"] :is(h1, h2, h3) {
+  color: var(--ui-text);
+}
+
+/* Chữ và đường dẫn trên Header */
+:root[data-theme="dark"] :is(
+  .edupress-header__brand,
+  .edupress-header__nav a,
+  .edupress-header__user
+) {
+  color: var(--ui-text);
+}
+
+:root[data-theme="dark"] .edupress-header__nav a.active,
+:root[data-theme="dark"] .edupress-header__nav a:hover {
+  color: #ff782d;
+}
+
+/* Nội dung mô tả */
+:root[data-theme="dark"] :is(
+  .page-card p,
+  .course-meta,
+  .course-card__instructor,
+  .rating-summary__count,
+  .catalog-heading p,
+  .catalog-result-count,
+  .catalog-label,
+  .detail-instructor,
+  .detail-intro,
+  .detail-description,
+  .detail-muted,
+  .detail-lesson-count,
+  .blog-card__date,
+  .blog-card__excerpt,
+  .blog-page__toolbar p,
+  .blog-page__count,
+  .blog-detail__meta,
+  .blog-detail__intro,
+  .blog-detail__section p,
+  .blog-detail__related small,
+  .contact-page__intro,
+  .contact-page__details dd,
+  .contact-page__form-panel > p,
+  .faq-page__heading > span,
+  .faq-page__contact p,
+  .faq-item__answer p,
+  .login-card__description,
+  .login-form__status,
+  .comment-form__intro,
+  .comment-form__remember,
+  .error-page__description
+) {
+  color: var(--ui-muted);
+}
+
+/* Các chữ đang có màu đen cố định */
+:root[data-theme="dark"] :is(
+  .course-card__instructor span,
+  .rating-summary__score,
+  .detail-instructor strong,
+  .blog-detail__related,
+  .login-form__field label,
+  .comment-form__field label,
+  .contact-page__form label
+) {
+  color: var(--ui-text);
+}
+
+/* Breadcrumb */
+:root[data-theme="dark"] :is(
+  .catalog-breadcrumb,
+  .detail-breadcrumb,
+  .blog-page__breadcrumb,
+  .blog-detail__breadcrumb,
+  .contact-page__breadcrumb,
+  .faq-page__breadcrumb
+),
+:root[data-theme="dark"] :is(
+  .catalog-breadcrumb,
+  .detail-breadcrumb,
+  .blog-page__breadcrumb,
+  .blog-detail__breadcrumb,
+  .contact-page__breadcrumb,
+  .faq-page__breadcrumb
+) a {
+  color: var(--ui-muted);
+}
+
+:root[data-theme="dark"] [aria-current="page"] {
+  color: var(--ui-text);
+}
+
+/* Form */
+:root[data-theme="dark"] :is(
+  .login-form__field input,
+  .comment-form__field input,
+  .comment-form__field textarea,
+  .contact-page__form input,
+  .contact-page__form textarea,
+  .catalog-search input,
+  .catalog-sort select,
+  .blog-page__search input
+) {
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #999;
+}
+
+:root[data-theme="dark"] input[aria-invalid="true"],
+:root[data-theme="dark"] textarea[aria-invalid="true"] {
+  border-color: #ff9284;
+}
+
+/* Nút phụ */
+:root[data-theme="dark"] :is(
+  .primary-button--text,
+  .primary-button--outline,
+  .edupress-header__login,
+  .edupress-header__logout
+) {
+  color: var(--ui-text);
+}
+
+:root[data-theme="dark"] .primary-button--outline {
+  border-color: var(--ui-border);
+}
+
+:root[data-theme="dark"] :is(
+  .edupress-header__login,
+  .edupress-header__logout
+) {
+  background: transparent;
+}
+
+:root[data-theme="dark"] :is(
+  .primary-button--text,
+  .primary-button--outline
+):hover {
+  color: #ff782d;
+}
+
+/* Curriculum */
+:root[data-theme="dark"] :is(
+  .lesson-list,
+  .lesson-list__item,
+  .course-card__footer,
+  .blog-detail__related
+) {
+  border-color: var(--ui-border);
+}
+
+:root[data-theme="dark"] .lesson-list__link {
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+
+:root[data-theme="dark"] .lesson-list__link:hover {
+  background: var(--ui-accent-soft);
+}
+
+:root[data-theme="dark"] .lesson-list__number {
+  background: var(--ui-accent-soft);
+}
+
+/* Tab và FAQ đang mở */
+:root[data-theme="dark"] :is(
+  .detail-tabs,
+  .detail-tabs__button
+) {
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+
+:root[data-theme="dark"] .detail-tabs__button[aria-pressed="true"],
+:root[data-theme="dark"] .faq-item--open .faq-item__button {
+  color: #ff9a61;
+  background: var(--ui-accent-soft);
+}
+
+/* Thông báo trống */
+:root[data-theme="dark"] :is(
+  .course-grid-empty,
+  .lesson-list-empty,
+  .blog-page__empty
+) {
+  border-color: var(--ui-border);
+  color: var(--ui-muted);
+}
+
+/* Thông báo lỗi */
+:root[data-theme="dark"] :is(
+  .catalog-state--error,
+  .detail-state--error,
+  .course-faqs__error,
+  .login-form__error,
+  .comment-form__submit-error
+) {
+  border-color: #764236;
+  color: #ffb399;
+  background: #38231e;
+}
+
+:root[data-theme="dark"] :is(
+  .catalog-state--error p,
+  .course-faqs__error p,
+  .login-form__field-error,
+  .comment-form__field-error
+) {
+  color: #ffb399;
+}
+
+/* Thông báo thành công */
+:root[data-theme="dark"] :is(
+  .comment-form__success,
+  .contact-page__success
+) {
+  color: #a6e6b0;
+  background: #193423;
+}
+
+/* Trang lỗi */
+:root[data-theme="dark"] .error-page__illustration {
+  color: var(--ui-text);
+}
